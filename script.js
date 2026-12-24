@@ -4,6 +4,8 @@ const runButton = document.getElementById("run-christmas");
 const terminalButton = document.getElementById("terminal-trigger");
 const terminal = document.getElementById("terminal");
 const finalMessage = document.getElementById("final-message");
+const christmasMusic = document.getElementById("christmas-music");
+const musicToggle = document.getElementById("music-toggle");
 
 tree.innerHTML = `
   <div class="tree-scene">
@@ -37,10 +39,13 @@ tree.innerHTML = `
     </svg>
   </div>
 `;
-
 function lightTree() {
   tree.classList.add("christmas-running");
   runButton.textContent = "✓ Christmas running!";
+
+  christmasMusic.volume = 0.4;
+  musicToggle.hidden = false;
+  christmasMusic.play().catch(console.error);
 }
 
 function createSnow(amount) {
@@ -96,4 +101,15 @@ terminalButton.addEventListener("click", () => {
       }
     }, index * 350);
   });
+});
+
+musicToggle.addEventListener("click", () => {
+  christmasMusic.muted = !christmasMusic.muted;
+
+  musicToggle.textContent = christmasMusic.muted ? "🔇" : "🔊";
+
+  musicToggle.setAttribute(
+    "aria-label",
+    christmasMusic.muted ? "Unmute music" : "Mute music"
+  );
 });

@@ -178,10 +178,7 @@ footer {
 /* Christmas Star */
 
 .tree-scene::before {
-  mask-image: linear-gradient(
-    black 10%,
-    transparent 20%
-  );
+  mask-image: linear-gradient(black 10%, transparent 20%);
   filter: brightness(2.5);
   z-index: 2;
 }
@@ -252,7 +249,9 @@ footer {
 
 #final-message {
   color: #ffe3a5;
-  font: 26px Georgia, serif;
+  font:
+    26px Georgia,
+    serif;
   line-height: 1.5;
 }
 
@@ -282,4 +281,24 @@ footer {
   h2 {
     font-size: 22px;
   }
+}
+
+#music-toggle {
+  background: transparent;
+  border: 1px solid #f5dca266;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-left: 8px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+#music-toggle:hover {
+  transform: scale(1.1);
+}
+
+footer a {
+  color: inherit;
+  text-decoration: underline;
 }
